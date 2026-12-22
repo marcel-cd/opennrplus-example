@@ -1,0 +1,5 @@
+build/
+build-*/
+keys/
+.makelocal
+compile_commands.json

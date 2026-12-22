@@ -1,0 +1,49 @@
+#+OPTIONS: ^:{}
+* OpenNR+ example app
+A node app on [[https://opennr.plus][OpenNR+]], the open DECT NR+ mesh for Zephyr, in a
+repository of its own. It joins the network by itself, sends a reading to the
+backend every minute and shows its link on the LED. It runs on the nRF9151 DK
+and the Thingy:91 X.
+
+Start a product of your own from it: copy this repository, or make a new one
+with =make new-app= in OpenNR+
+([[https://opennr.plus/docs/getting-started/first-app/][Your first app]]).
+
+** What is here
+- =src/main.c= :: the app
+- =prj.conf=, =Kconfig=, =sysbuild.conf= :: its build options, among them its
+  product ID for updates
+- =conf/example.conf= :: the network's settings, the app's own: made from
+  OpenNR+'s =dev.conf=, with which the gateway of an OpenNR+ release is built
+- =sim/first.sim= :: a scenario for the simulator
+- =VERSION= :: its version
+- =AGENTS.md= :: its rules, for you and your coding agent
+- =Makefile= :: OpenNR+ at =ONRP_REF=, a release (=gateway/0.4.0=): the first
+  =make= fetches it into the setup folder
+
+** Build and try
+On Linux or macOS:
+
+#+begin_src sh
+make setup                  # the tools, once (~/.opennrplus)
+make build BOARD=dk         # BOARD=thingy for the Thingy:91 X
+make sim                    # the app in the simulator, no board needed
+make help                   # flash, update file, monitor, ...
+#+end_src
+
+A network to join: a gateway flashed with the images of the same release
+([[https://opennr.plus/docs/getting-started/first-network/][Your first network]]).
+Change a value of the network (=CONFIG_ONRP_NET_*=) in =conf/example.conf= and
+the gateway is built with that file too.
+
+** A newer OpenNR+
+Change =ONRP_REF= in the =Makefile= to the newer release's tag; the next
+=make= fetches it. To work on OpenNR+ as well, build against a clone of your
+own:
+
+#+begin_src sh
+echo 'ONRP_ROOT := /path/to/opennrplus' > .makelocal
+#+end_src
+
+** Licence
+Apache-2.0, see =LICENSE=.
