@@ -18,7 +18,7 @@ with =make new-app= in OpenNR+
 - =sim/first.sim= :: a scenario for the simulator
 - =VERSION= :: its version
 - =AGENTS.md= :: its rules, for you and your coding agent
-- =Makefile= :: OpenNR+ at =ONRP_REF=, a release (=gateway/0.4.0=): the first
+- =Makefile= :: OpenNR+ at =ONRP_REF=, a release (=gateway/0.5.0=): the first
   =make= fetches it into the setup folder
 
 ** Build and try
