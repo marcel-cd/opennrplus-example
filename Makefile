@@ -9,7 +9,7 @@
 # To work on OpenNR+ too, a clone of your own: ONRP_ROOT := <path> in
 # .makelocal.
 
-ONRP_REF := gateway/0.5.0
+ONRP_REF := gateway/0.5.1
 ONRP_URL := https://github.com/marcel-cd/opennrplus.git
 
 -include .makelocal
